@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="fa-IR" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="TASKORA - a premium, secure task management platform." />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#080F25" />
+  <title>TASKORA</title>
+  <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <script type="module" src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">پرش به محتوای اصلی</a>
+
+  <div class="ambient" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar glass" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">T</span>
+          <span class="brand-name" data-i18n="app.name">TASKORA</span>
+        </div>
+        <button class="icon-btn sidebar-toggle" id="sidebarToggle" type="button" aria-controls="sidebarNav">
+          <span data-icon="panel"></span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav" data-i18n-aria-label="a11y.mainNav" aria-label="Main navigation"></nav>
+
+      <div class="sidebar-footer">TASKORA 2.0 · Phase 1</div>
+    </aside>
+
+    <div class="scrim" id="scrim"></div>
+
+    <div class="main">
+      <header class="topbar glass">
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-controls="sidebar" aria-expanded="false" data-i18n-aria-label="nav.open" aria-label="Open navigation">
+          <span data-icon="menu"></span>
+        </button>
+
+        <div class="search" id="searchWrap" role="search">
+          <span class="search-icon" data-icon="search"></span>
+          <input
+            id="globalSearch"
+            class="search-input"
+            type="search"
+            autocomplete="off"
+            data-i18n-placeholder="search.placeholder"
+            data-i18n-aria-label="search.label"
+            placeholder="Search TASKORA…"
+            aria-label="Global search"
+            aria-controls="searchResults"
+            aria-expanded="false"
+          />
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+          <div class="search-results glass-solid" id="searchResults" hidden></div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="menu-wrap">
+            <button class="btn btn-primary btn-compact" id="quickCreateBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="quickMenu" data-i18n-aria-label="quick.create" aria-label="Quick create">
+              <span data-icon="plus"></span>
+              <span class="btn-label" data-i18n="quick.create">Quick create</span>
+            </button>
+            <div class="menu glass-solid" id="quickMenu" role="menu" hidden>
+              <a class="menu-item" role="menuitem" href="#/my-tasks">
+                <span data-icon="list-checks"></span><span data-i18n="quick.task">New task</span>
+              </a>
+              <a class="menu-item" role="menuitem" href="#/projects">
+                <span data-icon="folder"></span><span data-i18n="quick.project">New project</span>
+              </a>
+              <a class="menu-item" role="menuitem" href="#/notes">
+                <span data-icon="notebook"></span><span data-i18n="quick.note">New note</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="menu-wrap">
+            <button class="icon-btn" id="notifBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="notifPanel" data-i18n-aria-label="notifications.label" data-i18n-title="notifications.label" aria-label="Notifications" title="Notifications">
+              <span data-icon="bell"></span>
+            </button>
+            <div class="menu notif-panel glass-solid" id="notifPanel" role="dialog" aria-labelledby="notifTitle" hidden>
+              <div class="menu-head"><h2 id="notifTitle" data-i18n="notifications.title">Notifications</h2></div>
+              <div class="empty-state compact">
+                <span class="empty-art sm" data-icon="bell"></span>
+                <h3 data-i18n="notifications.empty.title">You're all caught up</h3>
+                <p data-i18n="notifications.empty.desc">Deadline reminders and activity alerts will appear here.</p>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-ghost lang-btn" id="langBtn" type="button" data-i18n-aria-label="language.switch" data-i18n-title="language.switch" aria-label="Switch language" title="Switch language">
+            <span data-icon="globe"></span>
+            <span class="btn-label" data-i18n="language.target">English</span>
+          </button>
+
+          <button class="icon-btn" id="themeBtn" type="button" data-i18n-aria-label="theme.switch" data-i18n-title="theme.switch" aria-label="Toggle theme" title="Toggle theme">
+            <span id="themeIcon" data-icon="moon"></span>
+          </button>
+
+          <a class="avatar" href="#/settings" data-i18n-aria-label="profile.label" data-i18n-title="profile.label" aria-label="Profile" title="Profile">
+            <span data-icon="user"></span>
+          </a>
+        </div>
+      </header>
+
+      <main id="main" class="content" tabindex="-1">
+        <section class="view" data-view="dashboard" id="view-dashboard" aria-labelledby="dashboardTitle">
+          <header class="hero glass">
+            <div class="hero-text">
+              <p class="eyebrow" id="greeting"></p>
+              <h1 id="dashboardTitle" data-i18n="dashboard.welcome">Welcome to TASKORA</h1>
+              <p class="muted" data-i18n="dashboard.subtitle">An overview of your tasks, projects, and productivity.</p>
+            </div>
+            <div class="hero-clock" role="timer" aria-live="off" data-i18n-aria-label="dashboard.clock.label" aria-label="Date and time">
+              <span data-icon="calendar-clock"></span>
+              <span id="clockDate"></span>
+              <time id="clockTime"></time>
+            </div>
+          </header>
+
+          <div class="stats-grid">
+            <article class="card stat-card">
+              <div class="stat-top"><span class="stat-label" data-i18n="dashboard.stat.total">Total tasks</span><span class="icon-chip tone-blue" data-icon="list-todo"></span></div>
+              <span class="stat-value" data-stat="total">0</span>
+            </article>
+            <article class="card stat-card">
+              <div class="stat-top"><span class="stat-label" data-i18n="dashboard.stat.completed">Completed</span><span class="icon-chip tone-success" data-icon="check-circle"></span></div>
+              <span class="stat-value" data-stat="completed">0</span>
+            </article>
+            <article class="card stat-card">
+              <div class="stat-top"><span class="stat-label" data-i18n="dashboard.stat.pending">Pending</span><span class="icon-chip tone-purple" data-icon="hourglass"></span></div>
+              <span class="stat-value" data-stat="pending">0</span>
+            </article>
+            <article class="card stat-card">
+              <div class="stat-top"><span class="stat-label" data-i18n="dashboard.stat.inProgress">In progress</span><span class="icon-chip tone-blue" data-icon="loader"></span></div>
+              <span class="stat-value" data-stat="inProgress">0</span>
+            </article>
+            <article class="card stat-card">
+              <div class="stat-top"><span class="stat-label" data-i18n="dashboard.stat.overdue">Overdue</span><span class="icon-chip tone-danger" data-icon="alert"></span></div>
+              <span class="stat-value" data-stat="overdue">0</span>
+            </article>
+            <article class="card stat-card">
+              <div class="stat-top"><span class="stat-label" data-i18n="dashboard.stat.upcoming">Upcoming</span><span class="icon-chip tone-warning" data-icon="calendar-days"></span></div>
+              <span class="stat-value" data-stat="upcoming">0</span>
+            </article>
+          </div>
+
+          <div class="dash-grid">
+            <article class="card" aria-labelledby="chartTitle">
+              <div class="card-header">
+                <h2 id="chartTitle" data-i18n="dashboard.chart.title">Productivity</h2>
+              </div>
+              <div class="empty-state compact">
+                <span class="empty-art" data-icon="bar-chart"></span>
+                <h3 data-i18n="empty.title">Nothing here yet</h3>
+                <p data-i18n="empty.chart">Charts appear once you create your first task.</p>
+              </div>
+            </article>
+
+            <div class="dash-stack">
+              <article class="card" aria-labelledby="progressTitle">
+                <div class="card-header">
+                  <div>
+                    <h2 id="progressTitle" data-i18n="dashboard.progress.title">Completion rate</h2>
+                    <p class="muted" data-i18n="dashboard.progress.desc">Share of your tasks that are completed</p>
+                  </div>
+                  <span class="num" id="completionPct">۰٪</span>
+                </div>
+                <div class="progress" role="progressbar" aria-labelledby="progressTitle" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                  <div class="progress-bar" id="completionBar"></div>
+                </div>
+              </article>
+
+              <article class="card" aria-labelledby="quickTitle">
+                <div class="card-header"><h2 id="quickTitle" data-i18n="dashboard.quick.title">Quick task creation</h2></div>
+                <form class="quick-form">
+                  <div class="input-row">
+                    <input class="input" type="text" disabled data-i18n-placeholder="dashboard.quick.placeholder" placeholder="Task title…" aria-label="Task title" />
+                    <button class="btn btn-primary" type="submit" disabled aria-disabled="true" data-i18n="dashboard.quick.submit">Add task</button>
+                  </div>
+                  <p class="hint" data-i18n="dashboard.quick.note">Task creation becomes available with the Tasks module (Phase 3).</p>
+                </form>
+              </article>
+            </div>
+          </div>
+
+          <div class="dash-row">
+            <article class="card" aria-labelledby="activityTitle">
+              <div class="card-header"><h2 id="activityTitle" data-i18n="dashboard.activity.title">Recent activity</h2></div>
+              <div class="empty-state compact">
+                <span class="empty-art" data-icon="clock"></span>
+                <p data-i18n="empty.activity">No activity recorded yet.</p>
+              </div>
+            </article>
+            <article class="card" aria-labelledby="projectsTitle">
+              <div class="card-header"><h2 id="projectsTitle" data-i18n="dashboard.projects.title">Project overview</h2></div>
+              <div class="empty-state compact">
+                <span class="empty-art" data-icon="folder"></span>
+                <p data-i18n="empty.projects">No projects created yet.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" data-view="settings" id="view-settings" aria-labelledby="settingsTitle" hidden>
+          <header class="view-header">
+            <div class="view-title">
+              <span class="view-icon glass" data-icon="settings"></span>
+              <div class="stack-sm">
+                <h1 id="settingsTitle" data-i18n="settings.title">Settings</h1>
+                <p class="muted" data-i18n="settings.subtitle">Personalize the language and appearance of TASKORA.</p>
+              </div>
+            </div>
+          </header>
+
+          <div class="settings-grid">
+            <article class="card settings-card" aria-labelledby="langTitle">
+              <h2 id="langTitle" data-i18n="settings.language.title">Language</h2>
+              <p class="muted" data-i18n="settings.language.desc">Changes apply instantly without reloading the page.</p>
+              <div class="field">
+                <label class="field-label" for="langSelect" data-i18n="settings.language.label">Interface language</label>
+                <select class="select" id="langSelect">
+                  <option value="fa" data-i18n="lang.fa">Persian</option>
+                  <option value="en" data-i18n="lang.en">English</option>
+                </select>
+              </div>
+            </article>
+
+            <article class="card settings-card" aria-labelledby="themeTitle">
+              <h2 id="themeTitle" data-i18n="settings.theme.title">Theme</h2>
+              <p class="muted" data-i18n="settings.theme.desc">Dark, light, or follow your operating system.</p>
+              <div class="field">
+                <label class="field-label" for="themeSelect" data-i18n="settings.theme.label">Theme</label>
+                <select class="select" id="themeSelect">
+                  <option value="system" data-i18n="theme.system">Use system setting</option>
+                  <option value="dark" data-i18n="theme.dark">Dark</option>
+                  <option value="light" data-i18n="theme.light">Light</option>
+                </select>
+              </div>
+            </article>
+
+            <article class="card settings-card" aria-labelledby="roadmapTitle">
+              <h2 id="roadmapTitle" data-i18n="settings.roadmap.title">Coming next</h2>
+              <p class="muted" data-i18n="settings.roadmap.desc">Profile, notifications, and account security arrive in Phase 2 and later.</p>
+            </article>
+          </div>
+        </section>
+
+        <div id="viewRoot"></div>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toasts" aria-live="polite"></div>
+</body>
+</html>

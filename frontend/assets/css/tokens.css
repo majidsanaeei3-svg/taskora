@@ -1,0 +1,128 @@
+/* ==========================================================================
+   TASKORA design tokens
+   Single source of truth for colour, type, spacing, radius, elevation, motion.
+   Dark theme is the default; [data-theme="light"] overrides semantic tokens.
+   ========================================================================== */
+
+:root {
+  /* Brand palette */
+  --navy: #080f25;
+  --deep-blue: #101b3d;
+  --surface: #142344;
+  --electric-blue: #2563eb;
+  --neon-blue: #38bdf8;
+  --purple: #8b5cf6;
+  --white: #ffffff;
+  --muted: #94a3b8;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+
+  /* Typography */
+  --font-fa: 'Vazirmatn', 'Tahoma', 'Segoe UI', system-ui, sans-serif;
+  --font-en: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-en);
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.25rem;
+
+  /* Spacing scale (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Radius scale */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 400ms;
+
+  /* Layout */
+  --sidebar-width: 264px;
+  --sidebar-collapsed: 88px;
+  --topbar-h: 64px;
+
+  /* Layering */
+  --z-sidebar: 40;
+  --z-topbar: 30;
+  --z-menu: 60;
+  --z-toast: 100;
+
+  /* Elevation */
+  --shadow-1: 0 1px 2px rgba(2, 6, 23, 0.25), 0 1px 1px rgba(2, 6, 23, 0.15);
+  --shadow-2: 0 10px 30px -12px rgba(2, 6, 23, 0.55), 0 2px 6px rgba(2, 6, 23, 0.2);
+  --shadow-3: 0 30px 70px -22px rgba(2, 6, 23, 0.7), 0 10px 26px -10px rgba(37, 99, 235, 0.25);
+
+  /* Semantic colours - dark (default) */
+  --bg: var(--navy);
+  --text: #f1f5f9;
+  --text-strong: var(--white);
+  --text-muted: var(--muted);
+  --glass-bg: linear-gradient(145deg, rgba(30, 46, 86, 0.62), rgba(16, 27, 61, 0.5));
+  --glass-bg-solid: linear-gradient(145deg, rgba(24, 38, 74, 0.97), rgba(12, 21, 48, 0.97));
+  --glass-border: rgba(148, 163, 184, 0.16);
+  --glass-highlight: rgba(255, 255, 255, 0.07);
+  --field-bg: rgba(8, 15, 37, 0.55);
+  --hover-bg: rgba(148, 163, 184, 0.12);
+  --accent: var(--electric-blue);
+  --accent-soft: rgba(37, 99, 235, 0.22);
+  --accent-text: var(--neon-blue);
+  --focus-ring: 0 0 0 3px rgba(56, 189, 248, 0.45);
+  --orb-1: rgba(37, 99, 235, 0.35);
+  --orb-2: rgba(139, 92, 246, 0.28);
+  --orb-3: rgba(56, 189, 248, 0.16);
+  --grid-line: rgba(148, 163, 184, 0.05);
+  --bg-glow-1: rgba(37, 99, 235, 0.22);
+  --bg-glow-2: rgba(139, 92, 246, 0.18);
+  --badge-text: #c4b5fd;
+  --badge-bg: rgba(139, 92, 246, 0.16);
+  --badge-border: rgba(139, 92, 246, 0.3);
+  --scrim: rgba(2, 6, 23, 0.55);
+
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --bg: #eef3fb;
+  --text: #1e293b;
+  --text-strong: #0b1224;
+  --text-muted: #5b6b82;
+  --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.66));
+  --glass-bg-solid: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(248, 250, 255, 0.98));
+  --glass-border: rgba(15, 23, 42, 0.09);
+  --glass-highlight: rgba(255, 255, 255, 0.9);
+  --field-bg: rgba(255, 255, 255, 0.85);
+  --hover-bg: rgba(37, 99, 235, 0.07);
+  --accent-soft: rgba(37, 99, 235, 0.12);
+  --accent-text: #1d4ed8;
+  --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.35);
+  --orb-1: rgba(37, 99, 235, 0.16);
+  --orb-2: rgba(139, 92, 246, 0.12);
+  --orb-3: rgba(56, 189, 248, 0.14);
+  --grid-line: rgba(15, 23, 42, 0.045);
+  --bg-glow-1: rgba(37, 99, 235, 0.1);
+  --bg-glow-2: rgba(139, 92, 246, 0.08);
+  --badge-text: #6d28d9;
+  --badge-bg: rgba(139, 92, 246, 0.1);
+  --badge-border: rgba(139, 92, 246, 0.25);
+  --scrim: rgba(15, 23, 42, 0.35);
+  --shadow-2: 0 14px 34px -16px rgba(30, 41, 59, 0.22), 0 2px 6px rgba(30, 41, 59, 0.06);
+  --shadow-3: 0 30px 60px -24px rgba(30, 41, 59, 0.28), 0 8px 20px -10px rgba(37, 99, 235, 0.15);
+
+  color-scheme: light;
+}
