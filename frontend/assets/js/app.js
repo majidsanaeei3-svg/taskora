@@ -152,6 +152,10 @@ function bindSearch() {
         const link = document.createElement('a');
         link.className = 'search-result';
         link.href = `#/${item.id}`;
+        link.addEventListener('click', () => {
+          input.value = '';
+          render();
+        });
         const icon = document.createElement('span');
         icon.dataset.icon = item.icon;
         const label = document.createElement('span');

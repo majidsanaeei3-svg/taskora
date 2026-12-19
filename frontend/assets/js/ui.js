@@ -50,12 +50,20 @@ export function isMobile() {
   return MOBILE_QUERY.matches;
 }
 
+/** A closed mobile drawer is off-screen, so it must also be removed from focus order. */
+export function syncDrawerInert() {
+  const sidebar = document.getElementById('sidebar');
+  if (!sidebar) return;
+  sidebar.inert = isMobile() && !sidebar.classList.contains('is-open');
+}
+
 export function openDrawer() {
   const sidebar = document.getElementById('sidebar');
   const scrim = document.getElementById('scrim');
   const menuBtn = document.getElementById('menuBtn');
   if (!sidebar || !isMobile()) return;
   sidebar.classList.add('is-open');
+  sidebar.inert = false;
   scrim.classList.add('is-visible');
   menuBtn.setAttribute('aria-expanded', 'true');
   sidebar.querySelector('.nav-link')?.focus({ preventScroll: true });
@@ -67,6 +75,7 @@ export function closeDrawer({ returnFocus = false } = {}) {
   const menuBtn = document.getElementById('menuBtn');
   if (!sidebar || !sidebar.classList.contains('is-open')) return;
   sidebar.classList.remove('is-open');
+  sidebar.inert = isMobile();
   scrim.classList.remove('is-visible');
   menuBtn.setAttribute('aria-expanded', 'false');
   if (returnFocus) menuBtn.focus({ preventScroll: true });
@@ -88,5 +97,7 @@ export function bindGlobalDismissal() {
   });
   MOBILE_QUERY.addEventListener('change', () => {
     if (!isMobile()) closeDrawer();
+    syncDrawerInert();
   });
+  syncDrawerInert();
 }

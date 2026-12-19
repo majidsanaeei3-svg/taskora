@@ -149,3 +149,19 @@ test('sidebar collapse toggles the layout class and persists the choice', () => 
   document.getElementById('sidebarToggle').click();
   assert.equal(shell.classList.contains('is-collapsed'), false);
 });
+
+test('clicking a search result navigates, clears the input, and closes the dropdown', () => {
+  const input = document.getElementById('globalSearch');
+  const results = document.getElementById('searchResults');
+  input.value = 'notes';
+  input.dispatchEvent(new window.Event('input'));
+  const link = results.querySelector('.search-result');
+  assert.ok(link, 'expected a result');
+  link.click();
+  assert.equal(input.value, '');
+  assert.equal(results.hidden, true);
+});
+
+test('hero card keeps its own gradient background class', () => {
+  assert.ok(document.querySelector('.hero.glass'));
+});

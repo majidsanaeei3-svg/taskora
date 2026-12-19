@@ -366,7 +366,7 @@
   min-width: 0;
 }
 
-.hero {
+.hero.glass {
   display: flex;
   align-items: center;
   justify-content: space-between;
